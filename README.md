@@ -8,4 +8,4 @@ docker build --platform linux/amd64 -t archive-demo .
 docker run --rm --network none archive-demo
 ```
 
-The container prints the installed library version and checks an archive round trip with bsdtar. This checks integration, not CVE remediation. The upgrade pins a GetPatched binary by SHA-256. Refresh the URL and digest together for subsequent updates. Restore the original package name and remove ADD to roll back.
+The container prints the installed library version and checks an archive round trip through the libarchive C API from Python. This checks integration, not CVE remediation. The upgrade pins a GetPatched binary by SHA-256. Refresh the URL and digest together for subsequent updates. Restore the original package name and remove ADD to roll back.
