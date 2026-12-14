@@ -1,0 +1,20 @@
+name: Docker
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --no-cache -t archive-demo .
+      - run: docker run --rm --network none archive-demo
+      - name: Verify the exact installed version for pinned builds
+        run: |
+          if grep -q '^ADD ' Dockerfile; then
+            version=$(sed -n 's|^ADD .* /tmp/libarchive13_\(.*\)_amd64.deb$|\1|p' Dockerfile)
+            test -n "$version"
+            test "$(docker run --rm archive-demo dpkg-query -W -f='${Version}' libarchive13)" = "$version"
+          fi
